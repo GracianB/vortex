@@ -38,6 +38,26 @@ export const useUiPreferences = create<{
 }));
 
 const dictionary: Record<string, string> = {
+  "Pantalla completa": "Fullscreen",
+  "Mostrar controles": "Show controls",
+  "Atajos de teclado (?)": "Keyboard shortcuts (?)",
+  "Controles de Vórtice": "Vórtice controls",
+  GUÍA: "GUIDE",
+  "Explora el campo": "Explore the field",
+  "Cerrar controles": "Close controls",
+  "Mueve el puntero para perturbar las partículas. Mantén pulsado para una interacción más fuerte.":
+    "Move the pointer to disturb the particles. Hold to create a stronger interaction.",
+  "Cambiar de movimiento": "Change movement",
+  ESPACIO: "SPACE",
+  "Pulso del campo": "Pulse the field",
+  "Escena maestra aleatoria": "Random master scene",
+  "Panel de instrumentos": "Instrument panel",
+  "Ocultar la interfaz": "Hide interface",
+  "Audio ambiental": "Ambient audio",
+  "Guardar imagen / grabar vídeo": "Save image / record video",
+  "Limpiar estelas / reiniciar": "Clear trails / reset",
+  "Cerrar esta guía": "Close this guide",
+  "Volver al campo": "Back to the field",
   "Mostrar interfaz": "Show interface",
   "Mostrar interfaz (H)": "Show interface (H)",
   "Compartir esta escena de Vórtice": "Share this Vórtice scene",
