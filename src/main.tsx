@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { App } from "@/app";
 import { AppErrorBoundary } from "@/components/app-error-boundary";
 import "./styles.css";
+import "./v2-guide.css";
 
 const root = document.getElementById("root");
 

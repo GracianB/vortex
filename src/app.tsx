@@ -27,6 +27,7 @@ export function App() {
   const movement = movementFor(mode);
 
   const [hint, setHint] = useState(true);
+  const [helpOpen, setHelpOpen] = useState(false);
   const [intro, setIntro] = useState(true);
   const [introDone, setIntroDone] = useState(false);
   const [embed, setEmbed] = useState(false);
@@ -144,6 +145,27 @@ export function App() {
     };
   }, [embed]);
 
+
+  useEffect(() => {
+    if (embed) return;
+    const shortcut = (event: KeyboardEvent) => {
+      const target = event.target;
+      if (
+        target instanceof HTMLElement &&
+        (target.isContentEditable || target.closest("input,textarea,select"))
+      ) {
+        return;
+      }
+      if (event.key === "?" && !event.ctrlKey && !event.metaKey && !event.altKey) {
+        event.preventDefault();
+        setHelpOpen((open) => !open);
+      }
+      if (event.key === "Escape") setHelpOpen(false);
+    };
+    window.addEventListener("keydown", shortcut);
+    return () => window.removeEventListener("keydown", shortcut);
+  }, [embed]);
+
   useEffect(() => {
     const element = cursorRef.current;
     if (!element) return;
@@ -252,6 +274,100 @@ export function App() {
         </div>
       ) : null}
 
+
+      {!embed ? (
+        <button
+          type="button"
+          data-ui
+          className="v2-help-trigger"
+          onClick={() => setHelpOpen(true)}
+          aria-label={t("Mostrar controles")}
+          aria-keyshortcuts="?"
+          title={t("Atajos de teclado (?)")}
+        >
+          ?
+        </button>
+      ) : null}
+      {helpOpen && !embed ? (
+        <div
+          className="v2-help-backdrop"
+          data-ui
+          onPointerDown={(event) => {
+            if (event.target === event.currentTarget) setHelpOpen(false);
+          }}
+        >
+          <section
+            className="v2-help-panel"
+            role="dialog"
+            aria-modal="true"
+            aria-label={t("Controles de Vórtice")}
+          >
+            <div className="v2-help-heading">
+              <div>
+                <small>VØRTICE / {t("GUÍA")}</small>
+                <h2>{t("Explora el campo")}</h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => setHelpOpen(false)}
+                aria-label={t("Cerrar controles")}
+              >
+                ×
+              </button>
+            </div>
+            <p>
+              {t(
+                "Mueve el puntero para perturbar las partículas. Mantén pulsado para una interacción más fuerte.",
+              )}
+            </p>
+            <dl>
+              <div>
+                <dt>1–7</dt>
+                <dd>{t("Cambiar de movimiento")}</dd>
+              </div>
+              <div>
+                <dt>{t("ESPACIO")}</dt>
+                <dd>{t("Pulso del campo")}</dd>
+              </div>
+              <div>
+                <dt>P</dt>
+                <dd>{t("Escena maestra aleatoria")}</dd>
+              </div>
+              <div>
+                <dt>I</dt>
+                <dd>{t("Panel de instrumentos")}</dd>
+              </div>
+              <div>
+                <dt>H</dt>
+                <dd>{t("Ocultar la interfaz")}</dd>
+              </div>
+              <div>
+                <dt>F</dt>
+                <dd>{t("Pantalla completa")}</dd>
+              </div>
+              <div>
+                <dt>M</dt>
+                <dd>{t("Audio ambiental")}</dd>
+              </div>
+              <div>
+                <dt>S / V</dt>
+                <dd>{t("Guardar imagen / grabar vídeo")}</dd>
+              </div>
+              <div>
+                <dt>C / R</dt>
+                <dd>{t("Limpiar estelas / reiniciar")}</dd>
+              </div>
+              <div>
+                <dt>ESC / ?</dt>
+                <dd>{t("Cerrar esta guía")}</dd>
+              </div>
+            </dl>
+            <button type="button" className="v2-help-done" onClick={() => setHelpOpen(false)}>
+              {t("Volver al campo")} ↗
+            </button>
+          </section>
+        </div>
+      ) : null}
       {!embed ? (
         <div className="pointer-events-none absolute inset-0">
           <ControlDock canvas={canvasRef} />
