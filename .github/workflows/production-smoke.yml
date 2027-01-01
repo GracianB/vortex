@@ -31,7 +31,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
-          key: ${ runner.os }-playwright-${ hashFiles('package-lock.json') }-chromium
+          key: ${{ runner.os }}-playwright-${{ hashFiles('package-lock.json') }}-chromium
       - run: npx playwright install --with-deps chromium
       - name: Production browser E2E
         run: node scripts/vortex-e2e.mjs
